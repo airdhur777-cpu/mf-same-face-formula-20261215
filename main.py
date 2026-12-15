@@ -8,15 +8,21 @@ SCENES (same locks): 1 rainy bookshop, umbrella, rust coat; 2 night train, readi
 CHECK pass/fail: mole left, amber wide-set eyes, bob/fringe unchanged? key left/rim right? palette teal/ochre/rust only? 5 fingers, paper grain, no plastic skin? Any fail: reroll, never edit locks."""
 
 
+def write_entry():
+    for directory in ("/output", "./output"):
+        try:
+            os.makedirs(directory, exist_ok=True)
+            with open(os.path.join(directory, "entry.txt"), "w", encoding="utf-8") as f:
+                f.write(TEXT)
+            return
+        except OSError:
+            continue
+    raise OSError("no writable output directory")
+
+
 def main():
-    try:
-        os.makedirs("/output", exist_ok=True)
-        with open("/output/entry.txt", "w", encoding="utf-8") as f:
-            f.write(TEXT)
-    except OSError:
-        os.makedirs("./output", exist_ok=True)
-        with open("./output/entry.txt", "w", encoding="utf-8") as f:
-            f.write(TEXT)
+    assert 1 <= len(TEXT) <= 1000
+    write_entry()
 
 
 if __name__ == "__main__":
